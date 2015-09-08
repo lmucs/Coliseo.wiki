@@ -12,3 +12,18 @@ During the meeting, we came up with a [TODO list](TODO list) for the semester an
 |Gastón|Assets|TODO|
 |Andrew|Control methods|TODO|
 |Alex|Repo with wiki|Done|
+
+
+##9-08-2015
+
+###Decisions:
+
+- Unity
+- High scores backend - Some sort of anti-cheat
+
+
+### TODO:
+
+Everyone:
+
+- Download Unity, do hello world.
