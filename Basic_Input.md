@@ -19,3 +19,8 @@ Here's the two necessary files:
 <a href="./InputManager.asset">InputManager.asset</a>
 
 Also, I added mouse and keyboard support too, in case someone didn't have an XBONE controller.
+
+Other helpful links:
+
+http://docs.unity3d.com/ScriptReference/Input.GetAxis.html <br>
+http://docs.unity3d.com/Manual/ConventionalGameInput.html
