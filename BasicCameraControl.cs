@@ -3,7 +3,7 @@ using System.Collections;
 
 public class BasicCameraControl : MonoBehaviour
 {
-    
+
     // Movement speed
     public float speed = 10.0F;
 
@@ -14,13 +14,17 @@ public class BasicCameraControl : MonoBehaviour
     public float horizontalSpeed = 4.0F;
     public float verticalSpeed = 4.0F;
 
-    void Update() {
+    float leftTriggerLast = -1;
+    float rightTriggerLast = -1;
+
+    void Update()
+    {
 
         // Controller input, specifically XBONE controller
-        float translationX = Input.GetAxis("LeftStickX") * speed;
-        float translationZ = Input.GetAxis("LeftStickY") * speed;
-        float rotationX = Input.GetAxis("RightStickX") * rotationSpeed;
-        float rotationY = Input.GetAxis("RightStickY") * rotationSpeed;
+        float translationX = Input.GetAxis("Left_X_Axis") * speed;
+        float translationZ = Input.GetAxis("Left_Y_Axis") * speed;
+        float rotationX = Input.GetAxis("Right_X_Axis") * rotationSpeed;
+        float rotationY = Input.GetAxis("Right_Y_Axis") * rotationSpeed;
 
         // Keyboard and mouse input, for those who lack an XBONE controller
         float h = horizontalSpeed * Input.GetAxis("Mouse X");
@@ -28,9 +32,9 @@ public class BasicCameraControl : MonoBehaviour
 
         // The keyboard overrides the controller if a key is pressed down
         translationX = (Input.GetKey("a") ? -speed : translationX);
-        translationX = (Input.GetKey("d") ?  speed : translationX);
+        translationX = (Input.GetKey("d") ? speed : translationX);
         translationZ = (Input.GetKey("s") ? -speed : translationZ);
-        translationZ = (Input.GetKey("w") ?  speed : translationZ);
+        translationZ = (Input.GetKey("w") ? speed : translationZ);
 
         // Scaled down for time
         translationZ *= Time.deltaTime;
@@ -53,13 +57,26 @@ public class BasicCameraControl : MonoBehaviour
         transform.Translate(translationX, 0, 0);
 
         /*
-           Input name    -> Axis Name in Unity  =>  Description
-         * LeftStickX    ->  Joystick X axis    =>  x axis of left stick of XBONE controller
-         * LeftStickY    ->  Joystick Y axis    =>  y axis of left stick of XBONE controller
-         * LeftTrigger   ->  Joystick 3rd axis  =>  left trigger of XBONE controller
-         * RightStickX   ->  Joystick 4th axis  =>  x axis of right stick of XBONE controller
-         * RightStickY   ->  Joystick 5th axis  =>  y axis of right stick of XBONE controller
-         * RightTrigger  ->  Joystick 6th axis  =>  right trigger of XBONE controller
+           Input name     -> Axis Name in Unity  =>  Description
+         * Left_X_Axis    ->  Joystick X axis    =>  x axis of left stick of XBONE controller
+         * Left_Y_Axis    ->  Joystick Y axis    =>  y axis of left stick of XBONE controller
+         * LeftTrigger    ->  Joystick 3rd axis  =>  left trigger of XBONE controller
+         * Right_X_Axis   ->  Joystick 4th axis  =>  x axis of right stick of XBONE controller
+         * Right_Y_Axis   ->  Joystick 5th axis  =>  y axis of right stick of XBONE controller
+         * RightTrigger   ->  Joystick 6th axis  =>  right trigger of XBONE controller
          */
+
+        if (leftTriggerLast != Input.GetAxis("LeftTrigger"))
+        {
+            leftTriggerLast = Input.GetAxis("LeftTrigger");
+            Debug.Log("LeftTrigger: " + leftTriggerLast);
+        }
+
+        if (rightTriggerLast != Input.GetAxis("RightTrigger"))
+        {
+            rightTriggerLast = Input.GetAxis("RightTrigger");
+            Debug.Log("RightTrigger: " + rightTriggerLast);
+        }
+
     }
 }

@@ -11,7 +11,7 @@ http://docs.unity3d.com/Manual/CreatingAndUsingScripts.html
 
 Make sure to read the **Controlling a Game Object** section. I'll summarize that when you want to link a script, click and drag it from the _Project_ section on the bottom of the Unity editor to the desired game object in the _Hierarchy_ section to the left. In our case, you'll want to drag `BasicCameraControl.cs` onto _Main Camera_. Once linked, click the play button at the top of the editor to run the scene. It takes a few seconds to get started, usually. Also, it might help to place down a plane or two so you can have a reference point for your movement.
 
-On the note of the InputManager, it can be accessed via `Edit > Project Settings > Input` in the Unity editor. I renamed a few of the input names to make them easier to recognize. Besides, we all need to use the same configuration for input axis names, so these seemed agreeable enough.
+On the note of the InputManager, it can be accessed via `Edit > Project Settings > Input` in the Unity editor. Its the same configuration distributed by Oculus, reconfigured for an XBONE controller. Besides, we all need to use the same configuration for input axis names, so these seemed agreeable enough.
 
 Here's the two necessary files:
 
