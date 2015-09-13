@@ -1,5 +1,5 @@
-Threat Model for "Pay to Post"
-==============================
+Threat Model for *Fight or Flight*
+==================================
 
 .. TODO: Change the name! Also, update with what the game actually is beyond a super generic description.
 
