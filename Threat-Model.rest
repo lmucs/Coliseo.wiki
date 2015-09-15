@@ -214,6 +214,8 @@ Vulnerabilities and Countermeasures
     to a quota.
   * Ensure sufficient entropy is generated, and if entropy is perpentually low,
     consider using the built in hardware RNG or haveged_
+  * Include the time in the signing mechanism
+  * Use authentication in the submission and implement rate limiting to prevent users and IPs from submitting too many requests at a time
 
 * An attacker can learn information from poorly designed or written cryptography
 
@@ -233,6 +235,31 @@ Vulnerabilities and Countermeasures
     controls and restrictions are in place to prevent arbitrary file reads
   * Don't construct language statements based on unverified user input
 
+* An attacker can edit game memory to create favorable conditions for themselves
+
+  * Ensure all values used in calculations are verified and make sense in the context of the user
+  * Prevent processes from hooking into ours
+
+* An attacker can compile their own version of the game from available source with unfair modifications
+
+  * Use private signing keys to submit and verify scores to ensure the game came from a source we control
+  * At runtime verify that the files and resources are the same as when we distributed the code
+
+* An attacker can use tools or utilities to play the game for them
+
+  * Use heuristics to ensure that movement resembles what a human being is capable of (check out SMAC_)
+  * Restrict faux input methods and drivers from controlling the game
+
+* An attacker can edit the score submission in flight
+  
+  * Sign the message using a secret key and asymmetric signing mechanism that can be verified on the server
+  * Prevent disclosure of the secret key by using a .NET obfuscator so an attacker can't easily 
+  * Rather than submitting the score directly, submit a game replay and calculate the score on the server side
+
+* An attacker can submit bogus requests to waste resources
+  
+
+
 .. _Content Security Policy (CSP): https://www.owasp.org/index.php/Content_Security_Policy
 .. _HSTS: https://www.owasp.org/index.php/HTTP_Strict_Transport_Security
 .. _Certificate Pinning: https://www.owasp.org/index.php/Certificate_and_Public_Key_Pinning
@@ -243,12 +270,9 @@ Vulnerabilities and Countermeasures
 .. _National Vulnerability Database: https://nvd.nist.gov/home.cfm
 .. _timing attacks: https://www.owasp.org/index.php/Covert_timing_channel
 .. _haveged: http://www.issihosts.com/haveged/
+.. _SMAC: https://bitbucket.org/anticheat/smac/wiki/Home
 
 Summary
 -------
 
-Because the potential for attack is high due to the nature of the application,
-extra care must be taken in the development of it to ensure security issues are
-kept to a minimum. Throughout the coding process, the threat model will be
-kept updated as new assets are added, vulnerabilities anticipated, or
-countermeasures implemented.
+The potential for attack is medium for the application. Preventing a motivated attacker from easily exploiting our application will be sufficient in protecting the security and integrity of the application.. Throughout the coding process, the threat model will be kept updated as new assets are added, vulnerabilities anticipated, or countermeasures implemented.
