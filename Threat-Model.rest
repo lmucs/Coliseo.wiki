@@ -1,9 +1,7 @@
 Threat Model for *Fight or Flight*
 ==================================
 
-.. TODO: Change the name! Also, update with what the game actually is beyond a super generic description.
-
-Fight or Flight (name TBD) is a first person fighting game that utilizes the Oculus Rift, headtracking, and an Xbox gamepad as the primary methods of control. The player can attack enemies as they come across them or escape by flying away, either to come up with a better strategy or try to maneuver around the enemies. The game also has a multiplayer aspect given by the leaderboard connected to an external web service, where the player will have logins and profiles. The leaderboard also serves as a portal for various player events put on by the administrators.
+Coliseo is a first person fighting game that utilizes the Oculus Rift, headtracking, and an Xbox gamepad as the primary methods of control. The player can attack enemies as they come across them or escape by flying away, either to come up with a better strategy or try to maneuver around the enemies. The game also has a multiplayer aspect given by the leaderboard connected to an external web service, where the player will have logins and profiles. The leaderboard also serves as a portal for various player events put on by the administrators.
 
 Assets
 ------
@@ -83,7 +81,8 @@ Access Control Matrix
 Existing Countermeasures
 ------------------------
 
-.. TODO: Figure this out
+* Sessions are expired after 15 minutes of inactivity
+* Passwords are hashed using a random number of iterations and a securely random salt.
 
 Threat Tree
 -----------
