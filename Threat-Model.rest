@@ -1,4 +1,4 @@
-Threat Model for *Fight or Flight*
+Threat Model for *Coliseo*
 ==================================
 
 Coliseo is a first person fighting game that utilizes the Oculus Rift, headtracking, and an Xbox gamepad as the primary methods of control. The player can attack enemies as they come across them or escape by flying away, either to come up with a better strategy or try to maneuver around the enemies. The game also has a multiplayer aspect given by the leaderboard connected to an external web service, where the player will have logins and profiles. The leaderboard also serves as a portal for various player events put on by the administrators.
